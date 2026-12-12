@@ -49,10 +49,10 @@ def presionar_shift_tab_y_enter(veces: int, espera: float = 2.0, pausa_tab: floa
 
 
 def presionar_tab_y_enter(veces: int, espera: float = 2.0):
-    """Presiona Tab N veces con una pausa de 0.3s entre cada tab y luego Enter."""
+    """Presiona Tab N veces con una pausa de 0.5s entre cada tab y luego Enter."""
     for _ in range(veces):
         pyautogui.press("tab")
-        time.sleep(0.3)
+        time.sleep(0.5)
     pyautogui.press("enter")
     time.sleep(espera)
 
@@ -76,11 +76,11 @@ def ejecutar_ciclo():
 
     # 2. Clic botón compartir: shift + 9 veces tab
     print("Seleccionando 'Compartir' (Shift + 9 Tab)...")
-    presionar_shift_tab_y_enter(9, pausa_tab=0.3)
+    presionar_shift_tab_y_enter(9, pausa_tab=0.5)
 
     # 3. Clic en grupo: shift + 6 veces tab
     print("Seleccionando 'Grupo' (Shift + 6 Tab)...")
-    presionar_shift_tab_y_enter(6, pausa_tab=0.3)
+    presionar_shift_tab_y_enter(6, pausa_tab=0.5)
 
     # 4. Clic buscar grupo: aleatorio solo números impares entre 3 y 471 veces tab
     tabs_aleatorios = random.randrange(3, 472, 2)
@@ -89,7 +89,7 @@ def ejecutar_ciclo():
 
     # 5. Clic publicar: shift + 5 veces tab
     print("Seleccionando 'Publicar' (Shift + 5 Tab)...")
-    presionar_shift_tab_y_enter(5, espera=30.0, pausa_tab=0.3)
+    presionar_shift_tab_y_enter(5, espera=30.0, pausa_tab=0.5)
 
     # 6. Cerrar navegador
     print("Cerrando navegador...")
