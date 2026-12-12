@@ -85,7 +85,7 @@ def ejecutar_ciclo():
     url = leer_url(ARCHIVO_URL)
     print(f"\nAbriendo navegador predeterminado en: {url}")
     webbrowser.open(url, new=1)
-    time.sleep(10)
+    time.sleep(20)
 
     # 1. Desde el centro de la pantalla hacer scroll 4 veces hacia abajo
     print("Haciendo scroll 4 veces desde el centro...")
@@ -93,13 +93,13 @@ def ejecutar_ciclo():
 
     # 2. Clic botón compartir: shift + 9 veces tab
     print("Seleccionando 'Compartir' (Shift + 9 Tab)...")
-    presionar_shift_tab_y_enter(9, espera=10.0, pausa_tab=0.5)
+    presionar_shift_tab_y_enter(9, espera=15.0, pausa_tab=0.5)
 
     # 3. Clic en grupo: shift + 6 veces tab
     print("Seleccionando 'Grupo' (Shift + 6 Tab)...")
-    presionar_shift_tab_y_enter(6, espera=10.0, pausa_tab=0.5)
+    presionar_shift_tab_y_enter(6, espera=15.0, pausa_tab=0.5)
 
-    # 4. 2 veces tab, escribir grupo aleatorio de 1grupos2.txt, pausa 1s, 1 tab + enter, pausa 10s
+    # 4. 2 veces tab, escribir grupo aleatorio de 1grupos2.txt, pausa 3s, 1 tab + enter, pausa 15s
     for _ in range(2):
         pyautogui.press("tab")
         time.sleep(0.5)
@@ -107,12 +107,12 @@ def ejecutar_ciclo():
     grupo = obtener_grupo_aleatorio(ARCHIVO_GRUPOS)
     print(f"Escribiendo grupo: {grupo}")
     pyautogui.write(grupo, interval=0.05)
-    time.sleep(1.0)
+    time.sleep(3.0)
 
     pyautogui.press("tab")
     time.sleep(0.5)
     pyautogui.press("enter")
-    time.sleep(10.0)
+    time.sleep(15.0)
 
     # 5. Clic publicar: shift + 5 veces tab
     print("Seleccionando 'Publicar' (Shift + 5 Tab)...")
