@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pyautogui
 
+pyautogui.FAILSAFE = False
+
 # Configuración
 ARCHIVO_URL = Path(__file__).parent / "1publicacion.txt"
 MIN_MINUTOS = 10
