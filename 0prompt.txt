@@ -1,0 +1,10 @@
+hacer codigo python archivo publicar.py usando navegador predeterminado (no selenium):
+abrir el navegador chrome en la pagina que esta en 1publicacion.txt
+desde el centro de la pantalla hacer scroll 4 veces con el mouse hacia abajo
+clic boton compartir : shift + 8 veces tab, con pausa 0.3 segundos entre cada tab
+clic en grupo        : shift + 6 veces tab, con pausa 0.3 segundos entre cada tab
+clic buscar grupo    : aleatorio solo numero impares entre 3 veces tab y 471 veces tab, con pausa 0.3 segundos entre cada tab
+clic publicar        : shift + 5 veces tab, con pausa 0.3 segundos entre cada tab
+pausa 30 segundos
+cerrar navegador
+repetir ciclo en tiempo random entre 10 minutos y 1.5 hora, visualizar contador regresivo

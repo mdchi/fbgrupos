@@ -1,0 +1,2 @@
+python publicar.py
+pause
