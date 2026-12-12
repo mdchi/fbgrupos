@@ -72,9 +72,9 @@ def ejecutar_ciclo():
     print("Haciendo scroll 4 veces desde el centro...")
     scroll_desde_centro(4)
 
-    # 2. Clic botón compartir: shift + 8 veces tab
-    print("Seleccionando 'Compartir' (Shift + 8 Tab)...")
-    presionar_shift_tab_y_enter(8, pausa_tab=0.3)
+    # 2. Clic botón compartir: shift + 9 veces tab
+    print("Seleccionando 'Compartir' (Shift + 9 Tab)...")
+    presionar_shift_tab_y_enter(9, pausa_tab=0.3)
 
     # 3. Clic en grupo: shift + 6 veces tab
     print("Seleccionando 'Grupo' (Shift + 6 Tab)...")
