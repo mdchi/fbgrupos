@@ -68,7 +68,7 @@ def ejecutar_ciclo():
     url = leer_url(ARCHIVO_URL)
     print(f"\nAbriendo navegador predeterminado en: {url}")
     webbrowser.open(url, new=1)
-    time.sleep(6)
+    time.sleep(10)
 
     # 1. Desde el centro de la pantalla hacer scroll 4 veces hacia abajo
     print("Haciendo scroll 4 veces desde el centro...")
@@ -76,11 +76,11 @@ def ejecutar_ciclo():
 
     # 2. Clic botón compartir: shift + 9 veces tab
     print("Seleccionando 'Compartir' (Shift + 9 Tab)...")
-    presionar_shift_tab_y_enter(9, pausa_tab=0.5)
+    presionar_shift_tab_y_enter(9, espera=10.0, pausa_tab=0.5)
 
     # 3. Clic en grupo: shift + 6 veces tab
     print("Seleccionando 'Grupo' (Shift + 6 Tab)...")
-    presionar_shift_tab_y_enter(6, pausa_tab=0.5)
+    presionar_shift_tab_y_enter(6, espera=10.0, pausa_tab=0.5)
 
     # 3.5. Desde el centro de la pantalla hacer scroll 50 veces hacia abajo
     print("Haciendo scroll 50 veces desde el centro...")
@@ -89,7 +89,7 @@ def ejecutar_ciclo():
     # 4. Clic buscar grupo: aleatorio solo números impares entre 3 y 471 veces tab
     tabs_aleatorios = random.randrange(3, 472, 2)
     print(f"Seleccionando grupo aleatorio ({tabs_aleatorios} Tab)...")
-    presionar_tab_y_enter(tabs_aleatorios)
+    presionar_tab_y_enter(tabs_aleatorios, espera=10.0)
 
     # 5. Clic publicar: shift + 5 veces tab
     print("Seleccionando 'Publicar' (Shift + 5 Tab)...")
