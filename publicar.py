@@ -31,12 +31,12 @@ def mover_mouse_al_centro():
     pyautogui.moveTo(ancho // 2, alto // 2, duration=0.3)
 
 
-def scroll_desde_centro(veces: int, cantidad_por_scroll: int = -400):
+def scroll_desde_centro(veces: int, cantidad_por_scroll: int = -400, pausa: float | None = None):
     """Mueve el mouse al centro y realiza scroll hacia abajo N veces."""
     mover_mouse_al_centro()
     for _ in range(veces):
         pyautogui.scroll(cantidad_por_scroll)
-        time.sleep(random.uniform(0.6, 1.2))
+        time.sleep(pausa if pausa is not None else random.uniform(0.6, 1.2))
 
 
 def presionar_shift_tab_y_enter(veces: int, espera: float = 2.0, pausa_tab: float = 0.05):
@@ -81,6 +81,10 @@ def ejecutar_ciclo():
     # 3. Clic en grupo: shift + 6 veces tab
     print("Seleccionando 'Grupo' (Shift + 6 Tab)...")
     presionar_shift_tab_y_enter(6, pausa_tab=0.5)
+
+    # 3.5. Desde el centro de la pantalla hacer scroll 25 veces hacia abajo
+    print("Haciendo scroll 25 veces desde el centro...")
+    scroll_desde_centro(25, pausa=0.5)
 
     # 4. Clic buscar grupo: aleatorio solo números impares entre 3 y 471 veces tab
     tabs_aleatorios = random.randrange(3, 472, 2)
