@@ -1,18 +1,18 @@
 hacer codigo python archivo publicar.py usando navegador predeterminado (no selenium):
 abrir el navegador chrome en la pagina que esta en 1publicacion.txt
-pausa 10 seg
+pausa 20 seg
 
 desde el centro de la pantalla hacer scroll 4 veces con el mouse hacia abajo
 boton compartir : shift + 9 veces tab, con pausa 0.5 segundos entre cada tab, luego enter
-pausa 10 seg
+pausa 15 seg
 
 grupo : shift + 6 veces tab, con pausa 0.5 segundos entre cada tab, luego enter
-pausa 10 seg
+pausa 15 seg
 2 veces tab
 escribir una linea de texto de 1grupos2.txt, que sea aleatoria sin repetir lineas hasta completar todas las lineas, luego que vuelva a enviarse infinitamente a todo la lista
-pausa 1 seg
+pausa 3 seg
 1 vez tab, enter
-pausa 10 seg
+pausa 15 seg
 
 clic publicar: shift + 5 veces tab, con pausa 0.5 segundos entre cada tab, luego enter
 pausa 30 segundos
