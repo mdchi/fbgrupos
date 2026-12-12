@@ -82,9 +82,9 @@ def ejecutar_ciclo():
     print("Seleccionando 'Grupo' (Shift + 6 Tab)...")
     presionar_shift_tab_y_enter(6, pausa_tab=0.5)
 
-    # 3.5. Desde el centro de la pantalla hacer scroll 25 veces hacia abajo
-    print("Haciendo scroll 25 veces desde el centro...")
-    scroll_desde_centro(25, pausa=0.5)
+    # 3.5. Desde el centro de la pantalla hacer scroll 50 veces hacia abajo
+    print("Haciendo scroll 50 veces desde el centro...")
+    scroll_desde_centro(50, pausa=0.5)
 
     # 4. Clic buscar grupo: aleatorio solo números impares entre 3 y 471 veces tab
     tabs_aleatorios = random.randrange(3, 472, 2)
