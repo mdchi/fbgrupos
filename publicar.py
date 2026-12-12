@@ -10,8 +10,11 @@ pyautogui.FAILSAFE = False
 
 # Configuración
 ARCHIVO_URL = Path(__file__).parent / "1publicacion.txt"
-MIN_MINUTOS = 10
+ARCHIVO_GRUPOS = Path(__file__).parent / "1grupos2.txt"
+MIN_MINUTOS = 30  # 0.5 horas
 MAX_MINUTOS = 90  # 1.5 horas
+
+_cola_grupos: list[str] = []
 
 
 def leer_url(ruta: Path) -> str:
@@ -23,6 +26,20 @@ def leer_url(ruta: Path) -> str:
         if url:
             return url
     raise ValueError(f"El archivo {ruta} está vacío.")
+
+
+def obtener_grupo_aleatorio(ruta: Path) -> str:
+    """Devuelve una línea aleatoria de 1grupos2.txt sin repetir hasta completar la lista."""
+    global _cola_grupos
+    if not _cola_grupos:
+        if not ruta.exists():
+            raise FileNotFoundError(f"No se encontró el archivo: {ruta}")
+        lineas = [l.strip() for l in ruta.read_text(encoding="utf-8").splitlines() if l.strip()]
+        if not lineas:
+            raise ValueError(f"El archivo {ruta} está vacío.")
+        random.shuffle(lineas)
+        _cola_grupos = lineas
+    return _cola_grupos.pop()
 
 
 def mover_mouse_al_centro():
@@ -82,14 +99,20 @@ def ejecutar_ciclo():
     print("Seleccionando 'Grupo' (Shift + 6 Tab)...")
     presionar_shift_tab_y_enter(6, espera=10.0, pausa_tab=0.5)
 
-    # 3.5. Desde el centro de la pantalla hacer scroll 50 veces hacia abajo
-    print("Haciendo scroll 50 veces desde el centro...")
-    scroll_desde_centro(50, pausa=0.5)
+    # 4. 2 veces tab, escribir grupo aleatorio de 1grupos2.txt, pausa 1s, 1 tab + enter, pausa 10s
+    for _ in range(2):
+        pyautogui.press("tab")
+        time.sleep(0.5)
 
-    # 4. Clic buscar grupo: aleatorio solo números impares entre 3 y 471 veces tab
-    tabs_aleatorios = random.randrange(3, 472, 2)
-    print(f"Seleccionando grupo aleatorio ({tabs_aleatorios} Tab)...")
-    presionar_tab_y_enter(tabs_aleatorios, espera=10.0)
+    grupo = obtener_grupo_aleatorio(ARCHIVO_GRUPOS)
+    print(f"Escribiendo grupo: {grupo}")
+    pyautogui.write(grupo, interval=0.05)
+    time.sleep(1.0)
+
+    pyautogui.press("tab")
+    time.sleep(0.5)
+    pyautogui.press("enter")
+    time.sleep(10.0)
 
     # 5. Clic publicar: shift + 5 veces tab
     print("Seleccionando 'Publicar' (Shift + 5 Tab)...")
